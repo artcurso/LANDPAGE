@@ -341,6 +341,36 @@ img{max-width:100%;display:block}
 }
 .media-placeholder span{color:#666;font-size:11px;margin-top:10px}
 
+   /* =========================================================
+   CONTAINER RESPONSIVO PARA IFRAME DO GOOGLE DRIVE
+========================================================= */
+.drive-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9; /* Proporção padrão horizontal */
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #000;
+  overflow: hidden;
+}
+
+.drive-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Ajuste específico para celulares (telas até 768px) */
+@media (max-width: 768px) {
+  .drive-container {
+    aspect-ratio: 9/16; /* Ajusta a área para proporção vertical em mobile */
+    max-height: 75vh;   /* Limita a altura para caber na tela do celular */
+  }
+}
+
 
 
 
@@ -719,11 +749,10 @@ footer{
      ÁREA DE IMAGEM / VÍDEO (GOOGLE DRIVE CORRIGIDO)
 ======================================================= -->
 <section class="section">
-  <div class="media reveal" style="padding:0; overflow:hidden; position:relative; aspect-ratio:16/9; min-height:auto;">
+  <div class="drive-container reveal">
     <iframe 
       src="https://drive.google.com/file/d/17uyJ3RWyX-n66c8ADUdTdSR_I9_VwaP4/preview" 
-      style="position:absolute; top:0; left:0; width:100%; height:100%; border:none; border-radius:var(--radius);" 
-      allow="autoplay" 
+      allow="autoplay; encrypted-media" 
       allowfullscreen>
     </iframe>
   </div>
